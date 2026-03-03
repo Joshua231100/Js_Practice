@@ -391,6 +391,6 @@
 // }
 
 // console.log(countChars("banana")); 
-// // { b: 1, a: 3, n: 2 }
+// { b: 1, a: 3, n: 2 }
 
 

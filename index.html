@@ -2,6 +2,19 @@
 <html>
   <body>
     <h1>JS Practice</h1>
-    <script src="script.js"></script>
+    <ul id="users"></ul>
+    <!-- <script src="new.js"></script> -->
+     <script>fetch("https://jsonplaceholder.typicode.com/users")
+  .then(res => res.json())
+  .then(users => {
+    const ul = document.getElementById("users");
+
+    users.forEach(user => {
+      const li = document.createElement("li");
+      li.textContent = user.name;
+      ul.appendChild(li);
+    });
+  })
+  .catch(err => console.error(err));</script>
   </body>
 </html>
