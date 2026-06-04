@@ -68,6 +68,15 @@ function flatten(arr)
     const removedup=[...new Set(flat)]
     console.log(removedup)
 }
+
+//checking the type of the input before flattening
+export default function flatten(value) {
+  if (!Array.isArray(value)) {
+    throw new TypeError("Expected an array")
+  }
+
+  return value.flat(Infinity)
+}
 //----------------------------------Anagram--------------------------------------------------
 function isAnagram(a,b){
   return a.split('').sort().join('') === 
@@ -198,6 +207,8 @@ function extractNumbers(str){
 
 console.log(extractNumbers("abc123xyz45"));
 
+//-----------------------------------Multiply------------------------------------------------------
+
 function multiply(a,b)
 {       
     let answer=a;
@@ -208,3 +219,19 @@ function multiply(a,b)
     return answer
 }
 console.log(multiply(3,40))
+
+//-----------------------------sum and product of digits------------------------------------------
+
+  let N = 26
+  
+  let sum = 0;
+  let product = 1;
+
+  while (N > 0) {
+    let digit = N % 10;   // get last digit
+    sum += digit;           // add to sum
+    product *= digit;       // multiply to product
+    N = Math.floor(N / 10); // remove last digit
+  }
+
+console.log(sum, product)
