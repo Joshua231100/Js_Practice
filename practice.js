@@ -77,6 +77,28 @@ export default function flatten(value) {
 
   return value.flat(Infinity)
 }
+
+/*------------------------------------Manual---------------------------------------------------*/
+let arr=[1,[2,3,[4,5]]]
+console.log(flattenArr(arr))
+
+function flattenArr(arr)
+{
+    let result=[]
+    for(let data of arr)
+    {
+        if(Array.isArray(data))
+        {
+            result=result.concat(flattenArr(data))
+        }
+        else{
+            result.push(data)
+        }
+    }
+    return result;
+}
+
+
 //----------------------------------Anagram--------------------------------------------------
 function isAnagram(a,b){
   return a.split('').sort().join('') === 
