@@ -193,3 +193,100 @@ function numToStr(str) {
 }
 
 console.log(numToStr("a1b2cd3")); // abbdcdg
+/*===============================================================================================*/
+function twoSum(arr, target) {
+    let map = {};
+
+    for (let i = 0; i < arr.length; i++) {
+        let required = target - arr[i];
+
+        if (map[required] !== undefined) {
+            return [map[required], i];
+        }
+
+        map[arr[i]] = i;
+    }
+
+    return [];
+}
+
+console.log(twoSum([2, 7, 11, 15], 17));
+/*===========================================================================================*/
+function groupAnagrams(arr)
+{
+    let map={}
+    let newarr=[]
+    for(let ar of arr)
+    {
+       let sort=ar.split('').sort().join('')
+       if(map[sort])
+       {
+        map[sort].push(ar)
+       }
+       else
+       {
+        map[sort]=[ar]
+       }
+    }
+    console.log(map)
+    console.log(Object.values(map))
+}
+
+groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]);
+
+/*******************************************************************************************/
+
+function longestConsecutive(arr) {
+    let map={}
+    let longest=0
+    for(let ar of arr)
+    {
+        map[ar]=true
+    }
+
+    for (let num of arr) {
+
+        // Start only if num is the beginning of a sequence
+        if (!map[num - 1]) {
+
+            let current = num;
+            let count = 1;
+
+            // Check consecutive numbers
+            while (map[current + 1]) {
+                current++;
+                count++;
+            }
+
+            longest = Math.max(longest, count);
+        }
+    }
+    console.log(longest) 
+
+}
+longestConsecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]);
+/**********************************************************************************************/
+
+function productExceptSelf(arr) {
+    let result = new Array(arr.length).fill(1);
+
+    // Left → Right
+    let prefix = 1;
+
+    for (let i = 0; i < arr.length; i++) {
+        result[i] = prefix;
+        prefix = prefix * arr[i];
+    }
+
+    // Right → Left
+    let suffix = 1;
+
+    for (let i = arr.length - 1; i >= 0; i--) {
+        result[i] = result[i] * suffix;
+        suffix = suffix * arr[i];
+    }
+
+    return result;
+}
+
+console.log(productExceptSelf([1, 2, 3, 4]));
