@@ -233,6 +233,35 @@ function groupAnagrams(arr)
 
 groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]);
 
+/***********************************************************************************/
+
+function groupAnagrams(arr) {
+    const map = {};
+
+    for (const word of arr) {
+        const count = new Array(26).fill(0);
+
+        for (const char of word) {
+            const index = char.charCodeAt(0) - 'a'.charCodeAt(0);
+            count[index]++;
+        }
+
+        const key = count.join(',');
+
+        if (map[key]) {
+            map[key].push(word);
+        } else {
+            map[key] = [word];
+        }
+    }
+
+    return Object.values(map);
+}
+
+console.log(
+    groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"])
+);
+
 /*******************************************************************************************/
 
 function longestConsecutive(arr) {
@@ -377,3 +406,41 @@ function firstDuplicate(arr) {
 }
 
 console.log(firstDuplicate([2, 1, 3, 5, 3, 2]));
+
+/******************************************************************************/
+
+const arr = [3, "apple", 1, "banana", 2, "orange", 4];
+
+const numbers = arr
+  .filter(item => typeof item === "number")
+  .sort((a, b) => a - b);
+
+let index = 0;
+
+const result = arr.map(item => {
+  if (typeof item === "number") {
+    return numbers[index++];
+  }
+
+  return item;
+});
+
+console.log(result);
+
+/******************************************************************************************/
+
+
+
+function sum(arr,num)
+{
+    let map={}
+
+   for(let i=0;i<arr.length;i++)
+   {
+    let complement=num-arr[i]
+    if(map[complement]!==undefined) return [map[complement],i]
+    map[arr[i]]=i
+   }
+}
+
+console.log(sum([2, 7, 11, 15],22))
