@@ -257,3 +257,129 @@ console.log(multiply(3,40))
   }
 
 console.log(sum, product)
+
+/*********************************************************************** */
+function sum(x)
+{
+    return function(y)
+    {
+        return function(z)
+        {
+            console.log (x+y+z)
+        }
+    }
+}
+
+sum(2)(4)(5)
+
+/**********************************************************************************************/
+console.log(missingNo([5,2,1,3]))
+
+function missingNo(arr) {
+    const n = arr.length+1;
+    const expected = n * (n + 1) / 2;
+
+    const no = arr.reduce((sum, value) => sum + value, 0);
+
+    return expected - no;
+}
+
+/*******************************************************************************************************/
+
+function mergeSort(arr1, arr2) {
+    let i = 0;
+    let j = 0;
+    let result = [];
+
+    for (; i < arr1.length && j < arr2.length;) {
+        if (arr1[i] > arr2[j]) {
+            result.push(arr2[j]);
+            j++;
+        } else {
+            result.push(arr1[i]);
+            i++;
+        }
+    }
+
+    for (; i < arr1.length; i++) {
+        result.push(arr1[i]);
+    }
+
+    for (; j < arr2.length; j++) {
+        result.push(arr2[j]);
+    }
+
+    return result;
+}
+
+console.log(mergeSort([1, 3, 5, 7], [2, 4, 6, 8]));
+
+/**********************************************************************************************/
+function*  generator()
+{
+    yield 1;
+    yield 2;
+    yield 3;
+
+}
+
+const result=generator();
+console.log(result.next().value)
+console.log(result.next().value)
+console.log(result.next().value)
+console.log(result.next().value)
+
+//or we can directly get the value using for..of
+
+for(const gen of generator())
+{
+    console.log(gen)
+}
+
+/*************************************************************************************************/
+const person={
+    name:"Josh",
+    age:25
+}
+/* op
+[
+["name","Josh"],
+["age","25"]
+]*/
+
+console.log(Object.entries(person))
+
+function getObjectEntries(obj){
+    const result=Object.keys(obj).map(key=>{
+         const value=obj[key]
+         return [key, value]
+    })
+    return result
+    
+}
+console.log(getObjectEntries(person))
+/*****************************************************************************************************/
+
+function thirdLargest(arr) {
+    let first = -Infinity;
+    let second = -Infinity;
+    let third = -Infinity;
+
+    for (let num of arr) {
+        if (num > first) {
+            third = second;
+            second = first;
+            first = num;
+        } else if (num > second && num !== first) {
+            third = second;
+            second = num;
+        } else if (num > third && num !== second && num !== first) {
+            third = num;
+        }
+    }
+
+    return third;
+}
+
+console.log(thirdLargest([10, 5, 8, 20, 15, 20]));
+// 10

@@ -444,3 +444,110 @@ function sum(arr,num)
 }
 
 console.log(sum([2, 7, 11, 15],22))
+
+const nums = [2, 7, 11, 15];
+const target = 9;
+function twoSum(nums, target) {
+    const map = new Map();
+
+    for (let i = 0; i < nums.length; i++) {
+        const expect = target - nums[i];
+
+        if (map.has(expect)) {
+            return [map.get(expect), i];
+        }
+
+        map.set(nums[i], i);
+    }
+}
+console.log(twoSum(nums,target))
+
+
+
+/**********************************************************************************************/
+function merge(arr1, m, arr2, n) {
+    let i = m - 1;
+    let j = n - 1;
+    let k = m + n - 1;
+
+    while (j >= 0) {
+        if (i >= 0 && arr1[i] > arr2[j]) {
+            arr1[k] = arr1[i];
+            i--;
+        } else {
+            arr1[k] = arr2[j];
+            j--;
+        }
+
+        k--;
+    }
+}
+
+let arr1 = [1, 3, 5, 7, 0, 0, 0, 0];
+let arr2 = [2, 4, 6, 8];
+
+merge(arr1, 4, arr2, 4);
+
+console.log(arr1);
+
+/***********************************************************************************************/
+
+const users = [
+  { name: "John", department: "IT" },
+  { name: "Alice", department: "HR" },
+  { name: "Bob", department: "IT" },
+  { name: "Sara", department: "HR" },
+  { name: "Mike", department: "Finance" }
+];
+
+const grouped = users.reduce((acc, user) => {
+  const key = user.department;
+
+  if (!acc[key]) {
+    acc[key] = [];
+  }
+
+  acc[key].push(user);
+
+  return acc;
+}, {});
+
+console.log(grouped);
+/***********************************************************************************************/
+
+const employees = [
+    { name: "John", department: "IT", salary: 50000 },
+    { name: "Sam", department: "HR", salary: 40000 },
+    { name: "Mike", department: "IT", salary: 60000 },
+    { name: "Sara", department: "Finance", salary: 70000 },
+    { name: "Tom", department: "HR", salary: 45000 }
+];
+const final=employees.reduce((acc,user)=>{
+    const key=user.department;
+    if(!acc[key])
+    {
+        acc[key]={
+            employees:[],
+            totalSalary:0
+        }
+    }
+    acc[key].employees.push(user.name)
+    acc[key].totalSalary=acc[key].totalSalary+user.salary
+    return acc
+},{})
+console.log(final)
+/********************************************************************************************/
+function common(arr1, arr2) {
+    let set = new Set(arr1)
+    let result = []
+
+    for (let i = 0; i < arr2.length; i++) {
+        if (set.has(arr2[i])) {
+            result.push(arr2[i])
+        }
+    }
+
+    return result
+}
+
+console.log(common([1, 3, 4, 5], [6, 3, 4, 5, 1]))

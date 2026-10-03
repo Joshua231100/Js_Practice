@@ -158,39 +158,29 @@ loadData();
 
 
 /* ============================================================
-   6. PARALLEL FETCHES — Promise.all wrapped in try/catch
+   6. PARALLEL FETCHES — Promise.all 
    ============================================================
-function fetchA() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve('fetched1');
-    }, 3000);
-  });
+const promise=[
+    ()=>new Promise((resolve,reject)=>setTimeout(()=>resolve("resolved"),1000)),
+    
+    ()=>new Promise((resolve,reject)=>setTimeout(()=>reject("rejected"),2000)),
+    
+    ()=>new Promise((resolve,reject)=>setTimeout(()=>resolve("resolved"),3000))
+]
+
+function result(pro)
+{
+    let results=[]
+    for(let item of pro)
+    {
+        results.push(item())
+    }
+    return Promise.all(results)
+
 }
 
-function fetchB() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve('fetched2');
-    }, 2000);
-  });
-}
+result(promise).then(res=>console.log(res)).catch(err=>console.log(err))
 
-function fetchC() {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      reject('fetched3');
-    }, 2000);
-  });
-}
-
-function run(prom) {
-  try {
-    return Promise.all(prom);
-  } catch (err) {
-    console.log(err);
-  }
-}
 */
 
 
